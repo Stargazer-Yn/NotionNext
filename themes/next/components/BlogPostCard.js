@@ -22,7 +22,7 @@ const BlogPostCard = ({ post, index, showSummary }) => {
       : {}
 
   return (
-    <Card className='w-full'>
+    <Card className='w-full overflow-hidden rounded-xl lg:rounded-none lg:overflow-visible'>
       <div
         key={post.id}
         className='flex flex-col-reverse justify-between duration-300'>
@@ -32,7 +32,7 @@ const BlogPostCard = ({ post, index, showSummary }) => {
             {...aosProps}
             href={post?.href}
             passHref
-            className='cursor-pointer text-3xl leading-tight text-gray-700 dark:text-gray-100 hover:text-blue-500 dark:hover:text-blue-400'>
+            className='cursor-pointer text-xl leading-snug break-words py-2 -my-2 lg:py-0 lg:my-0 lg:text-3xl lg:leading-tight text-gray-800 lg:text-gray-700 dark:text-gray-100 hover:text-blue-500 dark:hover:text-blue-400'>
             {siteConfig('POST_TITLE_ICON') && (
               <NotionIcon icon={post.pageIcon} />
             )}{' '}
@@ -41,7 +41,7 @@ const BlogPostCard = ({ post, index, showSummary }) => {
 
           <div
             {...aosProps}
-            className='flex mt-2 items-center justify-start flex-wrap dark:text-gray-500 text-gray-500'>
+            className='flex mt-2 items-center justify-start flex-wrap dark:text-gray-400 lg:dark:text-gray-500 text-gray-500'>
             <div>
               {post.category && (
                 <>
@@ -78,7 +78,7 @@ const BlogPostCard = ({ post, index, showSummary }) => {
           {!post.results && (
             <p
               {...aosProps}
-              className='mt-2 mb-3 text-gray-700 dark:text-gray-300 text-sm font-light leading-7'>
+              className='mt-2 mb-3 empty:hidden lg:empty:block text-gray-700 dark:text-gray-300 text-sm font-light leading-7'>
               {post.summary}
             </p>
           )}
@@ -92,7 +92,7 @@ const BlogPostCard = ({ post, index, showSummary }) => {
             </p>
           )}
 
-          <div className='text-right border-t pt-3 border-dashed'>
+          <div className='text-right hidden lg:block border-t pt-3 border-dashed'>
             <SmartLink
               href={post?.href}
               className='hover:bg-opacity-100 hover:underline transform duration-300 px-3 py-1.5 text-sm text-white bg-gray-800 cursor-pointer'>

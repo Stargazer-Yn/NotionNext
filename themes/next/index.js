@@ -25,7 +25,6 @@ import TagItem from './components/TagItem'
 import TocDrawer from './components/TocDrawer'
 import TocDrawerButton from './components/TocDrawerButton'
 import DesktopTopNav from './components/DesktopTopNav'
-import TopNav from './components/TopNav'
 import CONFIG from './config'
 import { Style } from './style'
 
@@ -100,9 +99,7 @@ const LayoutBase = props => {
         className={`${siteConfig('FONT_STYLE')} dark:bg-black scroll-smooth`}>
         <Style />
 
-        {/* 移动端汉堡菜单已由 DesktopTopNav 全屏顶部导航替代 */}
-
-        {/* 桌面端顶部导航栏 */}
+        {/* 响应式顶部导航栏 */}
         <DesktopTopNav {...props} />
 
         <AlgoliaSearchModal cRef={searchModal} {...props} />
@@ -124,7 +121,7 @@ const LayoutBase = props => {
           {/* 中央内容 */}
           <section
             id='container-inner'
-            className={`${siteConfig('NEXT_NAV_TYPE', null, CONFIG) !== 'normal' ? 'mt-24' : ''} lg:max-w-3xl xl:max-w-4xl flex-grow md:mt-0 min-h-screen w-full relative z-10`}
+            className='lg:max-w-3xl xl:max-w-4xl flex-grow min-w-0 min-h-screen w-full relative z-10'
             ref={targetRef}>
             {children}
           </section>
@@ -180,9 +177,11 @@ const LayoutIndex = props => {
   return (
     <>
       {/* 首页移动端顶部显示公告 */}
-      <Card className='my-2 lg:hidden'>
-        <Announcement post={notice} />
-      </Card>
+      {notice && (
+        <Card className='mx-3 mt-3 rounded-xl overflow-hidden lg:hidden'>
+          <Announcement post={notice} collapsible />
+        </Card>
+      )}
 
       <BlogListBar {...props} />
 

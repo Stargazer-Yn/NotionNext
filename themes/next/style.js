@@ -18,6 +18,29 @@ const Style = () => {
         background-image: none;
       }
 
+      @media (max-width: 959px) {
+        #theme-next #container-inner:has(#posts-wrapper) {
+          background: #f1f4f8;
+          display: flow-root;
+        }
+        .dark #theme-next #container-inner:has(#posts-wrapper) {
+          background: #080c11;
+        }
+        #theme-next #posts-wrapper {
+          padding: 12px;
+          gap: 12px;
+        }
+        #theme-next #posts-wrapper > div {
+          margin-top: 0;
+        }
+        #theme-next #posts-wrapper [data-aos] {
+          opacity: 1;
+          transform: none;
+          pointer-events: auto;
+          transition: none;
+        }
+      }
+
       /* 菜单下划线动画 */
       #theme-next .menu-link {
         text-decoration: none;
