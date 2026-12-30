@@ -6,14 +6,12 @@ import dynamic from 'next/dynamic'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import Announcement from './components/Announcement'
 import ArticleDetail from './components/ArticleDetail'
 import { ArticleLock } from './components/ArticleLock'
 import BlogListBar from './components/BlogListBar'
 import BlogPostArchive from './components/BlogPostArchive'
 import BlogPostListPage from './components/BlogPostListPage'
 import BlogPostListScroll from './components/BlogPostListScroll'
-import Card from './components/Card'
 import FloatDarkModeButton from './components/FloatDarkModeButton'
 import Footer from './components/Footer'
 import JumpToBottomButton from './components/JumpToBottomButton'
@@ -173,16 +171,8 @@ const LayoutBase = props => {
  * @returns
  */
 const LayoutIndex = props => {
-  const { notice } = props
   return (
     <>
-      {/* 首页移动端顶部显示公告 */}
-      {notice && (
-        <Card className='mx-3 mt-3 rounded-xl overflow-hidden lg:hidden'>
-          <Announcement post={notice} collapsible />
-        </Card>
-      )}
-
       <BlogListBar {...props} />
 
       {siteConfig('POST_LIST_STYLE') !== 'page' ? (

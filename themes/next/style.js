@@ -19,6 +19,21 @@ const Style = () => {
       }
 
       @media (max-width: 959px) {
+        body {
+          padding-top: 44px;
+        }
+        #theme-next .next-header {
+          height: 44px;
+          transition: transform 180ms ease-out;
+        }
+        #theme-next .next-header[data-hidden='true']:not(:has(:focus-visible)) {
+          transform: translateY(-110%);
+        }
+        #theme-next #next-mobile-links {
+          width: min(292px, calc(100vw - 24px));
+          max-height: calc(100dvh - 64px);
+          font-family: system-ui, sans-serif;
+        }
         #theme-next #container-inner:has(#posts-wrapper) {
           background: #f1f4f8;
           display: flow-root;
@@ -37,6 +52,11 @@ const Style = () => {
           opacity: 1;
           transform: none;
           pointer-events: auto;
+          transition: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #theme-next .next-header {
           transition: none;
         }
       }
