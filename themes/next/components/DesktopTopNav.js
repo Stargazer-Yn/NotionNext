@@ -67,7 +67,13 @@ const DesktopTopNav = props => {
   )
 
   const defaultLinks = [
-    { id: 1, icon: 'fas fa-home', name: locale.NAV.INDEX, href: '/', show: true },
+    {
+      id: 1,
+      icon: 'fas fa-home',
+      name: locale.NAV.INDEX,
+      href: '/',
+      show: true
+    },
     {
       id: 2,
       icon: 'fas fa-th',
@@ -99,15 +105,28 @@ const DesktopTopNav = props => {
   const mobileLinks = (links || [])
     .filter(link => link?.show)
     .flatMap(link => [link, ...(link.subMenus || [])])
-    .filter(link => link?.show && link.href && !['/', '/search', '/archive'].includes(link.href))
-  const templateUrl = 'https://blog.tangly1024.com/about'
-  const template = mobileLinks.find(link => link.href === templateUrl)
-  const order = ['/painting', '/photography', '/design', '/category', '/tag', '/links']
-  const rank = link => order.includes(link.href) ? order.indexOf(link.href) : order.length
-  const shortcuts = mobileLinks
-    .filter(link => link.href !== templateUrl)
-    .sort((a, b) => rank(a) - rank(b))
-  const icons = { '/painting': 'fas fa-palette', '/photography': 'fas fa-camera', '/design': 'fas fa-layer-group' }
+    .filter(
+      link =>
+        link?.show &&
+        link.href &&
+        !['/', '/search', '/archive'].includes(link.href)
+    )
+  const order = [
+    '/painting',
+    '/photography',
+    '/design',
+    '/category',
+    '/tag',
+    '/links'
+  ]
+  const rank = link =>
+    order.includes(link.href) ? order.indexOf(link.href) : order.length
+  const shortcuts = mobileLinks.sort((a, b) => rank(a) - rank(b))
+  const icons = {
+    '/painting': 'fas fa-palette',
+    '/photography': 'fas fa-camera',
+    '/design': 'fas fa-layer-group'
+  }
 
   const showSearch = () => {
     setOpen(false)
@@ -119,12 +138,17 @@ const DesktopTopNav = props => {
   }
 
   return (
-    <nav ref={nav} aria-label='主导航' data-hidden={reading && !open}
-      className='next-header flex flex-nowrap fixed top-0 left-0 right-0 z-50 w-full bg-gray-900 text-white items-center pl-4 pr-1 lg:px-6 h-12 shadow-md'>
+    <nav
+      ref={nav}
+      aria-label='主导航'
+      data-hidden={reading && !open}
+      className='next-header flex flex-nowrap fixed top-0 left-0 right-0 z-50 w-full bg-gray-900 text-white items-center pl-4 pr-1 lg:px-6 h-12 shadow-md'
+    >
       <SmartLink
         href='/'
         onClick={() => setOpen(false)}
-        className='font-serif text-lg lg:text-base font-semibold text-white hover:text-gray-300 transition-colors truncate mr-auto lg:mr-8 lg:shrink-0'>
+        className='font-serif text-lg lg:text-base font-semibold text-white hover:text-gray-300 transition-colors truncate mr-auto lg:mr-8 lg:shrink-0'
+      >
         {siteConfig('TITLE')}
       </SmartLink>
 
@@ -134,7 +158,8 @@ const DesktopTopNav = props => {
             <li key={idx}>
               <SmartLink
                 href={link.href}
-                className='flex items-center gap-1.5 px-3 py-1 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded transition-colors'>
+                className='flex items-center gap-1.5 px-3 py-1 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded transition-colors'
+              >
                 <i className={`${link.icon} text-xs`} />
                 {link.name}
                 {link.slot}
@@ -145,54 +170,100 @@ const DesktopTopNav = props => {
       </ul>
 
       <div className='flex shrink-0 items-center text-gray-100 lg:text-gray-300'>
-        <SmartLink href='/archive' className='grid place-items-center lg:hidden h-11 px-3 text-sm' onClick={() => setOpen(false)}>
+        <SmartLink
+          href='/archive'
+          className='grid place-items-center lg:hidden h-11 px-3 text-sm'
+          onClick={() => setOpen(false)}
+        >
           归档
         </SmartLink>
         <button
           type='button'
           aria-label='搜索'
           onClick={showSearch}
-          className='grid place-items-center w-11 h-11 lg:w-8 hover:bg-white/10 rounded'>
-          <svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden='true'>
+          className='grid place-items-center w-11 h-11 lg:w-8 hover:bg-white/10 rounded'
+        >
+          <svg
+            width='19'
+            height='19'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='2'
+            aria-hidden='true'
+          >
             <circle cx='10.5' cy='10.5' r='7.5' />
             <path d='M16 16l5 5' />
           </svg>
         </button>
-        <div className='hidden lg:block'><DarkModeButton compact /></div>
-        <button type='button' ref={toggle} className='grid place-items-center lg:hidden w-11 h-11'
-          aria-label={open ? '关闭菜单' : '打开菜单'} aria-expanded={open}
-          aria-controls='next-mobile-links' onClick={() => setOpen(!open)}>
-          <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' aria-hidden='true'>
-            {open ? <path d='M5 5l14 14M19 5L5 19' /> : <path strokeWidth='4' d='M4 12h.01M12 12h.01M20 12h.01' />}
+        <div className='hidden lg:block'>
+          <DarkModeButton compact />
+        </div>
+        <button
+          type='button'
+          ref={toggle}
+          className='grid place-items-center lg:hidden w-11 h-11'
+          aria-label={open ? '关闭菜单' : '打开菜单'}
+          aria-expanded={open}
+          aria-controls='next-mobile-links'
+          onClick={() => setOpen(!open)}
+        >
+          <svg
+            width='22'
+            height='22'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='2'
+            strokeLinecap='round'
+            aria-hidden='true'
+          >
+            {open ? (
+              <path d='M5 5l14 14M19 5L5 19' />
+            ) : (
+              <path strokeWidth='4' d='M4 12h.01M12 12h.01M20 12h.01' />
+            )}
           </svg>
         </button>
       </div>
-      <div id='next-mobile-links' hidden={!open}
-        className='lg:hidden absolute top-full mt-2 right-3 p-2 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-sm rounded-2xl ring-1 ring-black/10 dark:ring-white/10 shadow-xl overflow-y-auto overscroll-contain'>
+      <div
+        id='next-mobile-links'
+        hidden={!open}
+        className='lg:hidden absolute top-full mt-2 right-3 p-2 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-sm rounded-2xl ring-1 ring-black/10 dark:ring-white/10 shadow-xl overflow-y-auto overscroll-contain'
+      >
         <ul className='grid grid-cols-3'>
           {shortcuts.map(link => (
             <li key={link.id || link.href}>
-              <SmartLink href={link.href} onClick={() => setOpen(false)} prefetch={false}
-                className='flex items-center justify-center gap-1.5 px-1 min-h-[44px] hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg'>
-                <i className={`${icons[link.href] || link.icon || 'fas fa-link'} text-xs text-slate-500 dark:text-slate-400`} aria-hidden='true' />
-                {({'/category': '分类', '/tag': '标签', '/links': '友链'})[link.href] || link.name}
+              <SmartLink
+                href={link.href}
+                onClick={() => setOpen(false)}
+                prefetch={false}
+                className='flex items-center justify-center gap-1.5 px-1 min-h-[44px] hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg'
+              >
+                <i
+                  className={`${icons[link.href] || link.icon || 'fas fa-link'} text-xs text-slate-500 dark:text-slate-400`}
+                  aria-hidden='true'
+                />
+                {{ '/category': '分类', '/tag': '标签', '/links': '友链' }[
+                  link.href
+                ] || link.name}
               </SmartLink>
             </li>
           ))}
         </ul>
         <div className='grid grid-flow-col auto-cols-fr border-t border-gray-200 dark:border-white/10 mt-1 text-gray-500 dark:text-gray-300'>
           {props.notice && (
-            <button type='button' aria-expanded={showNotice} onClick={() => setShowNotice(!showNotice)}
-              className='min-h-[44px]'>
-              <i className='fas fa-bullhorn text-xs mr-2' aria-hidden='true' />公告
+            <button
+              type='button'
+              aria-expanded={showNotice}
+              onClick={() => setShowNotice(!showNotice)}
+              className='min-h-[44px]'
+            >
+              <i className='fas fa-bullhorn text-xs mr-2' aria-hidden='true' />
+              公告
             </button>
           )}
           <DarkModeButton labelled />
-          {template && (
-            <SmartLink href={template.href} onClick={() => setOpen(false)} className='grid place-items-center text-xs'>
-              模板作者 ↗
-            </SmartLink>
-          )}
         </div>
         {showNotice && <Announcement post={props.notice} compact />}
       </div>
